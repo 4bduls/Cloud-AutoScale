@@ -6,7 +6,7 @@ authors = [
     {name = "Medhata Bouzeid", email = "medhata@example.com"}
 ]
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.12"
 license = {text = "MIT"}
 
 dependencies = [
@@ -14,7 +14,6 @@ dependencies = [
     "numpy>=2.1.0",
     "pandas>=2.2.0",
     "pyyaml>=6.0.0",
-    "matplotlib>=3.9.0",
     "tqdm>=4.67.1",
     "orjson>=3.11.4",
     "polars>=1.35.2",
@@ -26,6 +25,9 @@ dependencies = [
     "statsmodels>=0.14.5",
     "scikit-learn>=1.7.2",
     "lightgbm>=4.6.0",
+    "torch>=2.5.0",
+    "gymnasium>=0.29.0",
+    "matplotlib>=3.9.4",
 ]
 
 [project.optional-dependencies]
@@ -49,7 +51,7 @@ packages = ["cloud_autoscale"]
 
 [tool.black]
 line-length = 100
-target-version = ['py313']
+target-version = ['py312']
 include = '\.pyi?$'
 
 [tool.isort]
