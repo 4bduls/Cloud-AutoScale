@@ -136,9 +136,7 @@ class CloudSimulator:
         self.total_scale_events = 0
         self.total_cost = 0.0
         
-        # Build history for proactive autoscalers
-        history_rows = []
-        
+
         # Run simulation step by step
         for idx, row in demand_df.iterrows():
             step = int(row['step'])
@@ -160,15 +158,7 @@ class CloudSimulator:
             self.total_violations += violation
             
             # Build history row for proactive autoscalers
-            history_row = {
-                'step': step,
-                'time': time,
-                'cpu_demand': cpu_demand,
-                'mem_demand': mem_demand,
-                'new_instances_norm': np.log1p(row.get('new_instances', 0))
-            }
-            history_rows.append(history_row)
-            history_df = pd.DataFrame(history_rows)
+            history_df = demand_df.iloc[: idx + 1]
             
             # Make scaling decision (try with history_df for proactive autoscalers)
             try:

@@ -39,10 +39,10 @@ autoscaler:
   type: "proactive"
   
   # Scale up when utilization exceeds this threshold
-  upper_threshold: 0.75
+  upper_threshold: 0.8
   
   # Scale down when utilization falls below this threshold
-  lower_threshold: 0.45
+  lower_threshold: 0.4
   
   # Maximum machines to add/remove per scaling action
   max_scale_per_step: 25
@@ -51,7 +51,7 @@ autoscaler:
   cooldown_steps: 1
   
   # Proactive autoscaler parameters
-  safety_margin: 1.25          # Add 25% safety margin to forecasts
+  safety_margin: 1.1          # Add 25% safety margin to forecasts
   history_window: 30           # Number of recent steps for forecasting
   model_run_dir: "results/run_20251129_231224"      # Path to trained forecasting model (LightGBM)
 

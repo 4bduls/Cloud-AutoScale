@@ -107,9 +107,11 @@ class ForecastingModel:
             df[f"mem_ma{w}"] = df["mem_demand"].shift(1).rolling(window=w, min_periods=1).mean()
             df[f"evt_ma{w}"] = df["new_instances_norm"].shift(1).rolling(window=w, min_periods=1).mean()
         
-        # Differencing
-        df["cpu_diff1"] = df["cpu_demand"].diff()
-        df["mem_diff1"] = df["mem_demand"].diff()
+        # Differencing (shift first to prevent leakage)
+        # CRITICAL: shift(1) BEFORE diff() to prevent data leakage
+        # This makes diff1[t] = demand[t-1] - demand[t-2] instead of demand[t] - demand[t-1]
+        df["cpu_diff1"] = df["cpu_demand"].shift(1).diff()
+        df["mem_diff1"] = df["mem_demand"].shift(1).diff()
         
         # Cyclical (288 steps per day for 5-minute intervals)
         df["sin_day"] = np.sin(2 * np.pi * df["step"] / 288.0)

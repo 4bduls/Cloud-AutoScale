@@ -1,0 +1,41 @@
+# config/gcp2019_lstm.yaml
+
+mode: gcp_2019
+
+data:
+  # Path to your processed GCP 2019 cluster-level data
+  processed_dir: data/processed
+  # Optional: limit duration in minutes (omit to use all available)
+  # duration_minutes: 2880  # e.g., 2 days of 5-min steps
+
+simulation:
+  step_minutes: 5
+  min_machines: 5
+  max_machines: 5000
+  machine_capacity: 1.0
+  cost_per_machine_per_hour: 0.05
+
+autoscaler:
+  # Use the proactive autoscaler driven by a forecasting model
+  type: proactive
+
+  # Threshold-based settings (same semantics as baseline)
+  upper_threshold: 0.8
+  lower_threshold: 0.4
+  max_scale_per_step: 25
+  cooldown_steps: 1
+
+  # Proactive-specific options
+  safety_margin: 1.10          # multiply forecasted demand by this safety factor
+  history_window: 48          # how many past steps to feed into forecaster
+
+  # Where your trained forecasting models are stored
+  # (directory created by your modeling notebook, e.g. results/run_20251130_123456)
+  model_run_dir: results/20251202_130133  # <<< CHANGE THIS TO YOUR LSTM RUN DIR
+
+  # NEW: explicitly choose the LSTM forecaster from that run
+  forecast_model_type: lstm
+
+output:
+  # Simulation output directory for this config
+  directory: results/gcp2019_lstm_proactive
